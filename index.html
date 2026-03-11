@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Bola de Basquete</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#eeeeee;
+}
+
+svg{
+    background:#dddddd;
+}
+
+.line{
+    stroke:#3a3a3a;
+    stroke-width:8;
+    fill:none;
+}
+
+.ball{
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<svg width="500" height="400"></svg>
+
+<script>
+
+const svg = d3.select("svg");
+
+const ground = 300;
+const r = 80;
+
+// definição do recorte circular
+const defs = svg.append("defs");
+
+defs.append("clipPath")
+    .attr("id","ballClip")
+    .append("circle")
+    .attr("cx",0)
+    .attr("cy",0)
+    .attr("r",r);
+
+const ball = svg.append("g")
+    .attr("class","ball")
+    .attr("transform","translate(250,"+ground+")");
+
+// círculo da bola
+ball.append("circle")
+    .attr("r",r)
+    .attr("fill","#e87446");
+
+// grupo das linhas com recorte
+const lines = ball.append("g")
+    .attr("clip-path","url(#ballClip)");
+
+// linha vertical
+lines.append("line")
+    .attr("class","line")
+    .attr("x1",0)
+    .attr("y1",-r)
+    .attr("x2",0)
+    .attr("y2",r);
+
+// linha horizontal
+lines.append("line")
+    .attr("class","line")
+    .attr("x1",-r)
+    .attr("y1",0)
+    .attr("x2",r)
+    .attr("y2",0);
+
+// arco esquerdo
+lines.append("path")
+    .attr("class","line")
+    .attr("d","M -60 -90 A 120 120 0 0 1 -60 90");
+
+// arco direito
+lines.append("path")
+    .attr("class","line")
+    .attr("d","M 60 -90 A 120 120 0 0 0 60 90");
+
+// animação de quique
+function bounce(){
+
+ball
+.transition()
+.duration(300)
+.attr("transform","translate(250,180)")
+.transition()
+.duration(500)
+.ease(d3.easeBounce)
+.attr("transform","translate(250,"+ground+")");
+
+}
+
+ball.on("mouseover", bounce);
+
+</script>
+
+</body>
+</html>
